@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我的知识体系 · 导师 · 回忆</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="/static/style.css?v=20260815-personal-key-required">
+</head>
+<body>
+  <div id="app">
+    <!-- 手机顶栏（仅手机显示） -->
+    <div class="mobile-topbar">
+      <button id="btn-menu" class="menu-btn" aria-label="菜单">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+      <div class="mobile-title">心域</div>
+    </div>
+    <!-- 手机侧栏打开时的半透明遮罩 -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+    <aside class="sidebar">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 21V10"/><path d="M12 21c-5 0-8.5-3-8.5-3 1-3.4 4.2-4 4.2-4"/>
+          <path d="M12 21c5 0 8.5-3 8.5-3-1-3.4-4.2-4-4.2-4"/>
+          <path d="M12 14c0-4-2.4-7-2.4-7M12 14c0-4 2.4-7 2.4-7"/>
+        </svg>
+        <div>
+          <div class="brand-title">心域</div>
+          <div class="brand-sub">对话 · 行动 · 回顾</div>
+        </div>
+      </div>
+      <nav id="nav">
+        <button data-view="today" class="active">
+          <svg viewBox="0 0 24 24"><path d="M5 4.5h14v15H5z"/><path d="M8 2.5v4M16 2.5v4M5 9h14"/><path d="M9 13h6M9 16.5h4"/></svg>今日</button>
+        <button data-view="chat">
+          <svg viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-10.9 6.7L4 19.5l1.3-4.2A7.5 7.5 0 1 1 20 11.5z"/></svg>对话</button>
+        <button data-view="dashboard">
+          <svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H12v15.5H5.5A1.5 1.5 0 0 0 4 21z"/><path d="M12 4h6.5A1.5 1.5 0 0 1 20 5.5V21a1.5 1.5 0 0 0-1.5-1.5H12z"/></svg>知识</button>
+        <button data-view="reflections">
+          <svg viewBox="0 0 24 24"><path d="M12 21V11"/><path d="M12 11c0-4 3-6.5 8-6.5 0 4-3 6.5-8 6.5z"/><path d="M12 14.5c0-3-2.6-5-6.5-5 0 3 2.6 5 6.5 5z"/></svg>回顾</button>
+        <details class="nav-more">
+          <summary>更多工具</summary>
+          <div class="nav-more-list">
+            <button data-view="portrait">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4"/><path d="M5 20c0-3.9 3.1-6.5 7-6.5s7 2.6 7 6.5"/></svg>肖像</button>
+            <button data-view="books">
+              <svg viewBox="0 0 24 24"><rect x="4" y="4.5" width="15.5" height="4" rx="1"/><rect x="4" y="10" width="15.5" height="4" rx="1"/><rect x="4" y="15.5" width="10" height="4" rx="1"/></svg>书单</button>
+            <button data-view="vocab">
+              <svg viewBox="0 0 24 24"><path d="M4 19L9.5 5l5.5 14"/><line x1="6" y1="14.5" x2="13" y2="14.5"/><path d="M17 9c0 4 1.5 7 4 9M21 9c0 4-1.5 7-4 9"/></svg>英文</button>
+            <button data-view="memories">
+              <svg viewBox="0 0 24 24"><path d="M12 20S3.5 15 3.5 9.2C3.5 6.3 5.6 4.5 8 4.5c1.7 0 3.1 1 4 2.3.9-1.3 2.3-2.3 4-2.3 2.4 0 4.5 1.8 4.5 4.7C20.5 15 12 20 12 20z"/></svg>回忆</button>
+            <button data-view="relation">
+              <svg viewBox="0 0 24 24"><path d="M8.5 4.5a3.2 3.2 0 0 0-3 4.4C6.8 12 8.5 13 8.5 13"/><path d="M15.5 4.5a3.2 3.2 0 0 1 3 4.4C17.2 12 15.5 13 15.5 13"/><path d="M7 19.5h10"/><path d="M9 16.5v3M15 16.5v3"/></svg>对话分析</button>
+            <button data-view="conversation-memory">
+              <svg viewBox="0 0 24 24"><path d="M7 5.5a3 3 0 0 0-3 3v7a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-7a3 3 0 0 0-3-3z"/><path d="M8 10h8M8 14h5"/></svg>AI 对我的了解</button>
+            <button data-view="settings">
+              <svg viewBox="0 0 24 24"><line x1="4" y1="8" x2="20" y2="8"/><circle cx="9" cy="8" r="2.3"/><line x1="4" y1="16" x2="20" y2="16"/><circle cx="15" cy="16" r="2.3"/></svg>设置</button>
+          </div>
+        </details>
+      </nav>
+      <div class="sidebar-foot">
+        <div id="account-box" class="account-box">
+          <div id="account-email" class="account-email"></div>
+          <div id="account-usage" class="account-usage"></div>
+          <button id="btn-logout" class="btn ghost" style="width:100%;margin-top:6px;">退出登录</button>
+        </div>
+        <div id="status-deepseek" class="status-dot">DeepSeek 未配置</div>
+        <div id="status-feishu" class="status-dot">飞书 未配置</div>
+      </div>
+    </aside>
+
+    <main id="main">
+      <!-- 今日 -->
+      <section id="view-today" class="view active">
+        <header class="view-head">
+          <h1>今天<span id="today-date" class="sub"></span></h1>
+          <div class="actions"><button class="btn primary" data-jump-view="chat">开始一段对话</button></div>
+        </header>
+        <div id="today-summary" class="today-summary"></div>
+        <div id="first-run" class="first-run hidden" aria-labelledby="first-run-title">
+          <div class="first-run-copy">
+            <span class="first-run-kicker">第一次使用</span>
+            <h2 id="first-run-title">先说一件此刻真正占据你注意力的事</h2>
+            <p>不必整理成文章。导师会陪你把它聊清楚；对话结束后由你确认哪些内容值得保存，再把其中的问题变成下一步。</p>
+          </div>
+          <ol class="first-run-steps" aria-label="第一次使用流程">
+            <li><span>1</span>说出困惑</li>
+            <li><span>2</span>确认沉淀</li>
+            <li><span>3</span>推进并验证</li>
+          </ol>
+          <div class="starter-prompts" aria-label="选择一个开场">
+            <button type="button" data-starter-prompt="最近最困扰我的一件事是……">最近最困扰我的一件事</button>
+            <button type="button" data-starter-prompt="我有个反复出现的念头，想弄明白……">一个反复出现的念头</button>
+            <button type="button" data-starter-prompt="我现在最想推进、但一直没开始的是……">一直没开始的事情</button>
+          </div>
+        </div>
+        <div id="action-focus"></div>
+        <div class="panel action-create">
+          <div class="action-sec-head"><h2>写下下一步</h2><span class="hint">先定义一个十分钟内能开始的动作</span></div>
+          <div class="action-create-grid">
+            <label>要做什么<input id="action-title" type="text" maxlength="120" placeholder="例如：把访谈提纲发给第一位用户"></label>
+            <label>第一步<input id="action-first-step" type="text" maxlength="500" placeholder="打开文档，列出 5 个问题"></label>
+            <label>类型<select id="action-type"><option value="project">项目</option><option value="learning">学习</option><option value="communication">表达</option><option value="relationship">关系</option><option value="habit">习惯</option><option value="wellbeing">身心</option><option value="other">其他</option></select></label>
+            <label>计划日期<input id="action-due" type="date"></label>
+          </div>
+          <button id="btn-add-action" class="btn ghost">加入下一步</button>
+        </div>
+        <div class="progress-section">
+          <div class="action-sec-head">
+            <h2>待推进</h2>
+            <span class="hint">行动直接去做，问题先转成可验证的下一步</span>
+          </div>
+          <div class="progress-open-grid">
+            <div class="progress-lane">
+              <div class="progress-lane-head">
+                <h3>行动</h3><span id="actions-active-count" class="gap-pill"></span>
+              </div>
+              <div id="actions-active" class="action-grid progress-stack"></div>
+            </div>
+            <div class="progress-lane">
+              <div class="progress-lane-head">
+                <h3>待解决问题</h3><span id="gaps-open-count" class="gap-pill"></span>
+              </div>
+              <div id="gaps-open" class="gap-open-grid progress-stack"></div>
+            </div>
+          </div>
+        </div>
+        <div class="progress-section">
+          <div class="action-sec-head">
+            <h2>最近进展</h2>
+            <span class="hint">做完的行动留下证据，想明白的问题进入归档</span>
+          </div>
+          <div class="progress-history-grid">
+            <div class="progress-lane">
+              <div class="progress-lane-head">
+                <h3>完成行动</h3><span id="actions-done-count" class="gap-pill done"></span>
+              </div>
+              <div id="actions-done" class="action-done-list"></div>
+            </div>
+            <div class="progress-lane">
+              <div class="progress-lane-head">
+                <h3>已解决问题</h3><span id="gaps-done-count" class="gap-pill done"></span>
+              </div>
+              <div id="gaps-done" class="gap-archive"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 对话 -->
+      <section id="view-chat" class="view">
+        <header class="view-head">
+          <h1>对话<span class="sub">和最懂你的人聊聊</span></h1>
+          <div class="actions">
+            <button id="btn-distill" class="btn primary">沉淀本次对话</button>
+            <button id="btn-clear-chat" class="btn ghost">清空</button>
+          </div>
+        </header>
+        <aside class="guide" data-guide="chat">
+          <svg class="guide-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.2 1 2.5h6c0-1.3.3-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg>
+          <div class="guide-body">
+            <strong>怎么用</strong>
+            <p>像聊天一样，把今天的想法、困惑说给导师听。聊完点右上角 <b>沉淀本次对话</b>，AI 会把其中有价值的内容整理成知识卡片、缺口和英文词，存进你的知识库；然后点 <b>清空</b> 开始新的一天 —— 沉淀过的内容不会丢。</p>
+          </div>
+          <button class="guide-x" title="收起">×</button>
+        </aside>
+        <div id="chat-log" class="chat-log"></div>
+        <div id="chat-document-list" class="chat-document-list" aria-live="polite"></div>
+        <div class="chat-model-bar" aria-label="选择 DeepSeek 模型">
+          <span>本次使用</span>
+          <div class="chat-model-toggle" role="radiogroup" aria-label="AI 模型">
+            <button type="button" data-chat-model="deepseek-v4-flash" role="radio" aria-checked="true">
+              <strong>Flash</strong><small>更快</small>
+            </button>
+            <button type="button" data-chat-model="deepseek-v4-pro" role="radio" aria-checked="false">
+              <strong>Pro</strong><small>更深入</small>
+            </button>
+          </div>
+          <small id="chat-model-hint">Flash 适合日常交流；复杂分析可切到 Pro</small>
+        </div>
+        <div class="chat-input">
+          <button id="btn-chat-document" class="btn ghost document-btn" type="button" title="添加 Word 或文本文档" aria-label="添加文档">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 6.5 8 12a3 3 0 0 0 4.2 4.2l6-6a5 5 0 0 0-7.1-7.1l-6.6 6.6a7 7 0 0 0 9.9 9.9l5.1-5.1"/></svg>
+          </button>
+          <input id="chat-document-input" type="file" accept=".docx,.txt,.md,.markdown,text/plain,text/markdown,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple hidden>
+          <button id="btn-mic" class="btn ghost mic-btn" title="语音输入">
+            <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><line x1="12" y1="18" x2="12" y2="21.5"/><line x1="8.5" y1="21.5" x2="15.5" y2="21.5"/></svg>
+          </button>
+          <textarea id="chat-text" rows="1" placeholder="和你的导师聊点什么…（Enter 发送，Shift+Enter 换行）"></textarea>
+          <button id="btn-send" class="btn mist">发送</button>
+        </div>
+      </section>
+
+      <!-- 知识库总览 -->
+      <section id="view-dashboard" class="view">
+        <header class="view-head"><h1>知识库<span class="sub">你的思想在这里生长</span></h1></header>
+        <div class="panel knowledge-search-panel">
+          <div class="knowledge-search-head">
+            <div>
+              <h2>找回记录</h2>
+              <p>同时搜索认知、行动、完成证据和待解决问题</p>
+            </div>
+            <span id="knowledge-search-summary" class="hint"></span>
+          </div>
+          <div class="knowledge-search-controls">
+            <input id="knowledge-query" type="search" autocomplete="off" placeholder="搜索关键词、主题、日期或状态">
+            <select id="knowledge-kind" aria-label="内容类型">
+              <option value="all">全部类型</option>
+              <option value="card">认知</option>
+              <option value="action">行动</option>
+              <option value="evidence">完成证据</option>
+              <option value="gap">问题</option>
+            </select>
+          </div>
+          <div id="knowledge-search-results" class="knowledge-search-results"></div>
+        </div>
+        <div class="panel">
+          <h2>知识网络 <span class="hint">悬停查看关联，点击卡片看详情</span></h2>
+          <div id="graph"></div>
+        </div>
+        <div class="panel"><h2>认知卡片 <span id="cards-count" class="hint"></span></h2><div id="cards-wall" class="cards-wall"></div></div>
+        <div id="growth-dashboard"></div>
+        <div class="panel"><h2>主题索引 <span class="hint">点主题筛选卡片</span></h2><div id="topic-map" class="topic-map"></div></div>
+      </section>
+
+      <!-- 认知肖像 -->
+      <section id="view-portrait" class="view">
+        <header class="view-head"><h1>认知肖像<span class="sub">你是怎么想的</span></h1></header>
+        <div id="portrait-body"></div>
+      </section>
+
+      <!-- 书单 -->
+      <section id="view-books" class="view">
+        <header class="view-head"><h1>推荐书单<span class="sub">为此刻的你而选</span></h1></header>
+        <aside class="guide" data-guide="books">
+          <svg class="guide-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.2 1 2.5h6c0-1.3.3-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg>
+          <div class="guide-body">
+            <strong>书单从哪来</strong>
+            <p>这里的书是「反思」帮你挑的。如果还是空的，去 <b>反思</b> 页点一次 <b>生成今日反思</b>，导师就会根据你最近的知识库为你推荐几本。</p>
+          </div>
+          <button class="guide-x" title="收起">×</button>
+        </aside>
+        <div id="books-list"></div>
+      </section>
+
+      <!-- 英文 -->
+      <section id="view-vocab" class="view">
+        <header class="view-head"><h1>英文术语<span class="sub">顺手积累</span></h1></header>
+        <div id="vocab-list"></div>
+      </section>
+
+      <!-- 反思 -->
+      <section id="view-reflections" class="view">
+        <header class="view-head">
+          <h1>成长反思<span class="sub">导师写给你的信</span></h1>
+          <div class="actions">
+            <label class="check" id="reflect-push-wrap"><input type="checkbox" id="reflect-push" checked> 同时推飞书</label>
+            <button id="btn-reflect" class="btn primary">生成今日反思</button>
+          </div>
+        </header>
+        <aside class="guide" data-guide="reflect">
+          <svg class="guide-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.2 1 2.5h6c0-1.3.3-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg>
+          <div class="guide-body">
+            <strong>怎么用</strong>
+            <p>系统会先判断现在是否值得生成，通常每周回看一次就够了。导师会读取近期认知、完成证据、进行中行动和未解问题，指出变化与盲区，并据此刷新书单推荐。</p>
+          </div>
+          <button class="guide-x" title="收起">×</button>
+        </aside>
+        <div id="reflection-readiness"></div>
+        <div id="reflections-list"></div>
+      </section>
+
+      <!-- 💞 回忆 -->
+      <section id="view-memories" class="view">
+        <header class="view-head">
+          <h1>回忆<span class="sub">我们的日子</span></h1>
+          <div class="actions"><button id="btn-add-mem" class="btn primary">＋ 记一笔</button></div>
+        </header>
+        <div id="couple-hero"></div>
+        <div id="countdowns" class="countdowns"></div>
+        <div class="mem-filters" id="mem-filters">
+          <span class="chip active" data-type="all">全部</span>
+          <span class="chip" data-type="note">随笔</span>
+          <span class="chip" data-type="photo">照片</span>
+          <span class="chip" data-type="quote">语录</span>
+          <span class="chip" data-type="place">地点</span>
+          <span class="chip" data-type="anniversary">纪念日</span>
+        </div>
+        <div id="mem-wall" class="mem-wall"></div>
+      </section>
+
+      <!-- 💬 对话分析 -->
+      <section id="view-relation" class="view">
+        <header class="view-head">
+          <h1>对话分析<span class="sub">读懂你们之间</span></h1>
+          <div class="actions"><button id="btn-import-chat" class="btn primary">＋ 导入聊天记录</button></div>
+        </header>
+        <aside class="guide" data-guide="relation">
+          <svg class="guide-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.2 1 2.5h6c0-1.3.3-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg>
+          <div class="guide-body">
+            <strong>怎么用</strong>
+            <p>在微信里和她的聊天框选中一段消息、复制，点 <b>导入聊天记录</b> 直接粘贴进来（不用昵称和时间也行）。点 <b>开始分析</b>，AI 会自动推断哪句是你、哪句是她，再分段浓缩、汇总，给出关系雷达、你和她各自的状态、值得注意的模式与亮点。之后还能就这段关系和 AI 继续聊。导入的记录保存在你运行心域的服务器上，分析所需内容会发送给模型。</p>
+          </div>
+          <button class="guide-x" title="收起">×</button>
+        </aside>
+        <div id="rel-sessions" class="rel-sessions"></div>
+        <div id="rel-progress" class="rel-progress" style="display:none"></div>
+        <div id="rel-analysis" class="rel-analysis"></div>
+        <div id="rel-chat-panel" class="panel rel-chat-panel" style="display:none">
+          <h2>就这段关系聊聊 <span class="hint">基于上面的分析</span></h2>
+          <div id="rel-chat-log" class="chat-log"></div>
+          <div class="chat-input">
+            <textarea id="rel-chat-text" rows="1" placeholder="比如：她最近为什么有点冷淡？我该怎么开口…"></textarea>
+            <button id="rel-chat-send" class="btn mist">发送</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 个人对话记忆 -->
+      <section id="view-conversation-memory" class="view">
+        <header class="view-head">
+          <h1>AI 对我的了解<span class="sub">看得见，改得动，也能撤销</span></h1>
+          <div class="actions"><button id="btn-refresh-conversation-memory" class="btn ghost" type="button">刷新</button></div>
+        </header>
+        <div class="conversation-memory-intro">
+          <div><span>PERSONAL MEMORY</span><h2>只记对下一次对话真正有用的内容</h2></div>
+          <p>系统不会根据一次反馈永久改写你的“人格”。每轮最多取 4 条相关事实、当前场景规则和 1 个你明确保留的示例；你可以随时编辑、停用或恢复。</p>
+        </div>
+        <div id="conversation-memory-summary" class="conversation-memory-summary"></div>
+        <div id="conversation-memory-candidates" class="conversation-memory-candidates"></div>
+
+        <div class="conversation-memory-grid">
+          <section class="panel memory-editor-panel">
+            <div class="cm-section-head"><div><h2>事实、目标与边界</h2><p>只写稳定事实、正在推进的目标或明确边界，并标明适用场景。</p></div></div>
+            <div class="cm-add-grid">
+              <select id="cm-fact-kind" aria-label="记忆类型"></select>
+              <select id="cm-fact-scene" aria-label="适用场景"></select>
+              <input id="cm-fact-text" type="text" maxlength="500" placeholder="例如：正在把个人知识库产品推向真实用户">
+              <button id="cm-add-fact" class="btn primary" type="button">添加</button>
+            </div>
+            <div id="conversation-memory-facts" class="cm-list"></div>
+          </section>
+
+          <section class="panel memory-editor-panel">
+            <div class="cm-section-head"><div><h2>分场景对话规则</h2><p>规则只在对应场景出现；由反馈归纳的规则必须经过你确认才会启用。</p></div></div>
+            <div class="cm-add-grid cm-rule-add">
+              <select id="cm-rule-scene" aria-label="规则场景"></select>
+              <input id="cm-rule-text" type="text" maxlength="500" placeholder="例如：技术讨论先讲因果，再给实现步骤">
+              <button id="cm-add-rule" class="btn primary" type="button">添加规则</button>
+            </div>
+            <div id="conversation-memory-rules" class="cm-list"></div>
+          </section>
+        </div>
+
+        <section class="panel memory-examples-panel">
+          <div class="cm-section-head"><div><h2>成功与失败示例</h2><p>“保留这种回法”会成为正向示例；“换一种”会保留问题原因。停用后不再参与生成。</p></div><span id="conversation-memory-example-count" class="hint"></span></div>
+          <div id="conversation-memory-examples" class="cm-example-list"></div>
+        </section>
+      </section>
+
+      <!-- 设置 -->
+      <section id="view-settings" class="view">
+        <header class="view-head"><h1>设置<span class="sub">账户、数据与连接</span></h1></header>
+        <div class="panel account-data-panel">
+          <div class="settings-panel-head">
+            <div>
+              <h2>账户与数据</h2>
+              <p>卡片与行动保留云端同步；照片和聊天原文默认只放在当前设备，避免长期占用服务器。</p>
+            </div>
+            <a class="settings-privacy-link" href="/privacy" target="_blank" rel="noopener">查看数据与隐私说明 ↗</a>
+          </div>
+          <div id="account-storage-summary" class="account-storage-summary"></div>
+          <div class="local-data-panel">
+            <div>
+              <span>本机优先</span>
+              <h3>把大文件留在用户自己的浏览器</h3>
+              <p>迁移采用“本机写入成功后再删服务器副本”。卡片、行动和分析结果仍可跨设备查看；本机照片与聊天原文不会跨设备同步，可用本机备份文件手动迁移。</p>
+            </div>
+            <div id="local-data-status" class="local-data-status"></div>
+            <div class="local-data-actions">
+              <button id="btn-localize-data" class="btn ghost" type="button">检查可迁移数据</button>
+              <button id="btn-export-local-data" class="btn mist" type="button">导出本机备份</button>
+              <button id="btn-import-local-data" class="btn mist" type="button">恢复本机备份</button>
+              <input id="local-data-file" type="file" accept="application/json,.json" hidden>
+              <small>备份文件含未加密的照片和聊天原文，请自行妥善保管。</small>
+            </div>
+          </div>
+          <div class="data-export-grid">
+            <article>
+              <span>完整备份</span>
+              <h3>账户数据包</h3>
+              <p>导出服务器仍保留的数据。本机照片和聊天原文不会进入这个 ZIP。</p>
+              <a class="btn ghost" href="/api/account/export">下载账户数据 ZIP</a>
+            </article>
+            <article>
+              <span>阅读与迁移</span>
+              <h3>Obsidian Vault</h3>
+              <p>整理为 Markdown、Bases 和 Canvas，方便在 Obsidian 中继续使用。</p>
+              <a class="btn ghost" href="/api/obsidian/export">导出 Obsidian Vault</a>
+            </article>
+          </div>
+          <div class="danger-zone">
+            <div>
+              <h3>永久删除账号与数据</h3>
+              <p>将删除账号、登录会话和当前账号的数据目录。没有回收站，无法撤销。</p>
+            </div>
+            <div class="danger-fields">
+              <label>当前密码<input id="delete-account-password" type="password" autocomplete="current-password" placeholder="用于确认是你本人"></label>
+              <label>确认文字<input id="delete-account-confirmation" type="text" autocomplete="off" placeholder="输入：永久删除"></label>
+              <button id="btn-delete-account" class="btn danger" type="button">永久删除账号</button>
+            </div>
+          </div>
+        </div>
+        <div class="panel personal-key-panel">
+          <div class="settings-panel-head">
+            <div>
+              <h2>我的 DeepSeek Key</h2>
+              <p>使用 AI 功能前必须配置。Key 验证成功后会加密同步到账号，可在不同设备登录后恢复。</p>
+            </div>
+            <span id="personal-key-status" class="personal-key-status">尚未配置</span>
+          </div>
+          <label>个人 API Key
+            <input id="personal-ds-key" type="password" autocomplete="new-password" spellcheck="false" placeholder="粘贴 DeepSeek API Key">
+          </label>
+          <label>当前账号密码
+            <input id="personal-key-password" type="password" autocomplete="current-password" placeholder="用于在本设备加密或解锁，不会长期保存在浏览器">
+          </label>
+          <div class="personal-key-actions">
+            <button id="btn-test-save-personal-key" class="btn primary" type="button">测试并加密同步</button>
+            <button id="btn-restore-personal-key" class="btn ghost" type="button" disabled>恢复到本设备</button>
+            <button id="btn-delete-personal-key" class="btn ghost" type="button" disabled>从账号中删除</button>
+          </div>
+          <div class="personal-key-boundary">
+            <strong>额度仍由站点统一管理</strong>
+            <p>使用个人 Key 不会增加次数：普通对话、换一种回答、知识沉淀、成长反思和对话分析都计入你的每日额度，并继续受每分钟限流约束。</p>
+            <p>保存时，浏览器用当前账号密码通过 PBKDF2 和 AES-GCM 加密；服务器只同步密文、盐和随机 IV。新设备登录时会在浏览器内解锁，再保存到该设备。每次 AI 请求仍会临时通过 HTTPS 使用解锁后的 Key。</p>
+            <div class="quota-contact">
+              <strong>如需调整每日限额，请联系站长</strong>
+              <p>自托管时，使用管理员账号可在设置中管理每日额度。</p>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="settings-panel-head">
+            <div>
+              <h2>对话时引用我的记录</h2>
+              <p>开启后，对话时会自动搜索你的知识库（卡片、缺口、行动、证据），AI 可以引用你过去的记录来回答。关闭后不会检索，也不会把你的记录发给模型。</p>
+            </div>
+            <label class="switch">
+              <input id="cfg-retrieval-enabled" type="checkbox" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+        <div class="panel owner-only account-limit-panel">
+          <div class="settings-panel-head">
+            <div>
+              <h2>账号每日额度</h2>
+              <p>按账号调整每天可使用的模型次数。这里只显示账号、注册时间、今日用量和额度，不提供任何用户正文。</p>
+            </div>
+            <button id="btn-refresh-account-limits" class="btn ghost" type="button">刷新账号</button>
+          </div>
+          <div id="account-limit-summary" class="account-limit-summary"></div>
+          <div id="account-limit-list" class="account-limit-list"></div>
+        </div>
+        <div class="panel owner-only product-metrics-panel">
+          <div class="settings-panel-head">
+            <div>
+              <h2>产品使用概况</h2>
+              <p>只记录关键步骤是否发生，用来判断用户卡在哪一步；不采集正文、邮箱、搜索词或 IP。</p>
+            </div>
+            <span id="product-metrics-range" class="hint"></span>
+          </div>
+          <div id="product-metrics-summary" class="product-metrics-summary"></div>
+          <div id="server-storage-summary" class="server-storage-summary"></div>
+          <div id="product-funnel" class="product-funnel"></div>
+        </div>
+        <div class="panel owner-only">
+          <h2>站点 DeepSeek 默认配置</h2>
+          <label>API Key <input id="cfg-ds-key" type="password" placeholder="sk-..."></label>
+          <label>默认模型名 <input id="cfg-ds-model" type="text" placeholder="deepseek-v4-flash"></label>
+          <label>Base URL <input id="cfg-ds-url" type="text" placeholder="https://api.deepseek.com"></label>
+          <button id="btn-save-ds" class="btn primary">保存 DeepSeek 设置</button>
+        </div>
+        <div class="panel owner-only">
+          <h2>飞书</h2>
+          <label>Webhook 地址 <input id="cfg-fs-url" type="text" placeholder="https://open.feishu.cn/open-apis/bot/v2/hook/..."></label>
+          <label>签名密钥（可选） <input id="cfg-fs-secret" type="password" placeholder="开了签名校验才填"></label>
+          <button id="btn-save-fs" class="btn primary">保存飞书设置</button>
+          <button id="btn-test-fs" class="btn ghost">发送测试消息</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 首次使用：个人 DeepSeek Key 必填，不提供关闭入口 -->
+  <div id="personal-key-onboarding-modal" class="modal-mask personal-key-onboarding-mask hidden" role="dialog" aria-modal="true" aria-labelledby="personal-key-onboarding-title">
+    <div class="modal personal-key-onboarding-modal">
+      <span class="onboarding-eyebrow">开始之前</span>
+      <h2 id="personal-key-onboarding-title">连接你的 DeepSeek</h2>
+      <p class="onboarding-lead">心域需要使用你自己的 API Key。完成连接后，才可以开始对话、沉淀和分析。</p>
+      <ol class="key-setup-steps">
+        <li><span>1</span><div><strong>打开官方页面</strong><a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener noreferrer">前往 DeepSeek API Keys ↗</a></div></li>
+        <li><span>2</span><div><strong>创建并复制 Key</strong><small>复制以 <code>sk-</code> 开头的完整内容。</small></div></li>
+        <li><span>3</span><div><strong>粘贴并验证</strong><small>同时输入当前心域账号密码，用于加密同步。</small></div></li>
+      </ol>
+      <label>DeepSeek API Key
+        <input id="onboarding-personal-ds-key" type="password" autocomplete="new-password" spellcheck="false" placeholder="sk-...">
+      </label>
+      <label>当前心域账号密码
+        <input id="onboarding-account-password" type="password" autocomplete="current-password" placeholder="用于加密同步">
+      </label>
+      <p id="onboarding-key-message" class="onboarding-key-message" aria-live="polite"></p>
+      <div class="onboarding-actions">
+        <button id="btn-onboarding-save-key" class="btn primary" type="button">验证并开始使用</button>
+        <button id="btn-onboarding-restore-key" class="btn ghost hidden" type="button">恢复账号已有 Key</button>
+      </div>
+      <p class="onboarding-boundary">Key 会在浏览器内加密后同步；本站设置的每日次数限制仍然有效。</p>
+    </div>
+  </div>
+
+  <!-- 记一笔 弹窗 -->
+  <div id="mem-modal" class="modal-mask hidden">
+    <div class="modal form">
+      <h2>记一笔</h2>
+      <div class="seg" id="mem-type-seg">
+        <button data-type="note" class="active">随笔</button>
+        <button data-type="photo">照片</button>
+        <button data-type="quote">语录</button>
+        <button data-type="place">地点</button>
+        <button data-type="anniversary">纪念日</button>
+      </div>
+      <label>日期 <input id="mem-date" type="date"></label>
+      <label class="f-title">标题（可选） <input id="mem-title" type="text" placeholder="给这一刻起个名字"></label>
+      <label class="f-place field-hide">地点名称 <input id="mem-place" type="text" placeholder="我们去了哪里"></label>
+      <label class="f-text">内容 <textarea id="mem-text" rows="4" placeholder="写点什么…"></textarea></label>
+      <label class="f-quote field-hide">是谁说的 <input id="mem-quoteby" type="text" placeholder="她 / 我 / 我们"></label>
+      <label class="f-anni field-hide">纪念日日期 <input id="mem-eventdate" type="date"></label>
+      <label class="f-anni field-hide check"><input id="mem-recurring" type="checkbox" checked> 每年重复（生日/周年）</label>
+      <label class="f-mood">心情（可选） <input id="mem-mood" type="text" placeholder="此刻的心情，一两个词"></label>
+      <label class="f-photo field-hide">照片
+        <div class="drop-zone" id="mem-drop">点这里选择照片（可多张）</div>
+        <input id="mem-photo-input" type="file" accept="image/jpeg,image/png,image/webp" multiple style="display:none">
+        <div class="upload-preview" id="mem-preview"></div>
+      </label>
+      <div class="modal-actions">
+        <button class="btn ghost" id="mem-cancel">取消</button>
+        <button class="btn primary" id="mem-save">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 设置我们 弹窗 -->
+  <div id="couple-modal" class="modal-mask hidden">
+    <div class="modal form">
+      <h2>我们</h2>
+      <label>你的名字 <input id="cp-a" type="text" placeholder="你"></label>
+      <label>她的名字 <input id="cp-b" type="text" placeholder="她"></label>
+      <label>在一起的纪念日 <input id="cp-anni" type="date"></label>
+      <div class="modal-actions">
+        <button class="btn ghost" id="cp-cancel">取消</button>
+        <button class="btn primary" id="cp-save">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 导入聊天记录 弹窗 -->
+  <div id="chatimport-modal" class="modal-mask hidden">
+    <div class="modal form">
+      <h2 id="ci-title">导入聊天记录</h2>
+      <label id="ci-name-label">给这段对话起个名字（可选） <input id="ci-name" type="text" placeholder="如：2024 上半年"></label>
+      <label>把聊天记录粘贴进来
+        <textarea id="ci-text" rows="8" placeholder="在微信里选中和她的一段消息，复制，粘贴到这里。&#10;不用昵称、不用时间也行，AI 会自己推断谁是谁。"></textarea>
+      </label>
+      <label class="ci-file-line">也可以上传一个 .txt 文件
+        <div class="drop-zone" id="ci-drop">点这里选择 .txt 文件</div>
+        <input id="ci-file" type="file" accept=".txt,text/plain" style="display:none">
+      </label>
+      <div id="ci-detect" class="ci-detect" style="display:none"></div>
+      <div class="modal-actions">
+        <button class="btn ghost" id="ci-cancel">取消</button>
+        <button class="btn primary" id="ci-next">下一步</button>
+        <button class="btn mist" id="ci-analyze" style="display:none">开始分析</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 卡片详情 弹窗 -->
+  <div id="card-modal" class="modal-mask hidden">
+    <div class="modal card-detail">
+      <div id="card-modal-body"></div>
+      <div class="modal-actions">
+        <button class="btn ghost" id="card-modal-close">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 完成行动并记录证据 -->
+  <div id="action-complete-modal" class="modal-mask hidden">
+    <div class="modal form">
+      <h2>完成这一步</h2>
+      <input id="action-complete-id" type="hidden">
+      <div id="action-complete-title" class="action-modal-title"></div>
+      <label>你实际做了什么
+        <textarea id="action-evidence" rows="4" maxlength="1000" placeholder="写下事实和结果；没有证据就先不要勾完成。"></textarea>
+      </label>
+      <label>这次结果说明了什么（可选）
+        <textarea id="action-learning" rows="3" maxlength="1000" placeholder="只写你现在能确认的新认识，不必急着下定论。"></textarea>
+      </label>
+      <label id="action-resolve-source" class="action-resolve-source hidden">
+        <input id="action-resolve-gap" type="checkbox">
+        <span><strong>同时解决来源问题</strong><small id="action-resolve-source-text"></small></span>
+      </label>
+      <div class="modal-actions">
+        <button class="btn ghost" id="action-complete-cancel">取消</button>
+        <button class="btn primary" id="action-complete-save">保存证据并完成</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 沉淀确认预览 -->
+  <div id="distill-preview-modal" class="modal-mask hidden">
+    <div class="modal distill-preview-modal">
+      <h2 id="distill-preview-title">确认这次沉淀</h2>
+      <p id="distill-preview-intro" class="feedback-explain">先检查 AI 准备保存的内容。确认前不会写入知识库。</p>
+      <div id="distill-preview-body"></div>
+      <div class="modal-actions">
+        <button class="btn ghost" id="distill-preview-cancel">暂不保存</button>
+        <button class="btn primary" id="distill-preview-save">确认保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 模型回复偏好反馈 -->
+  <div id="response-feedback-modal" class="modal-mask hidden">
+    <div class="modal form response-feedback-modal">
+      <h2>这条回复怎么改</h2>
+      <p class="feedback-explain">可以多选。保存后会立即重新回答；相同场景连续出现 3 次同类反馈时，系统才会提出一条可编辑规则，并由你决定是否采用。</p>
+      <div id="response-feedback-tags" class="feedback-tags">
+        <button type="button" data-feedback-reason="preachy">太像说教</button>
+        <button type="button" data-feedback-reason="misunderstood">理解偏了</button>
+        <button type="button" data-feedback-reason="overanalyzed">分析过度</button>
+        <button type="button" data-feedback-reason="templated">太像模板</button>
+        <button type="button" data-feedback-reason="shallow">没有深度</button>
+        <button type="button" data-feedback-reason="action_too_soon">过早给建议</button>
+        <button type="button" data-feedback-reason="too_long">太长</button>
+        <button type="button" data-feedback-reason="too_short">太短</button>
+      </div>
+      <label>还想补充什么（可选）
+        <textarea id="response-feedback-note" rows="3" maxlength="500" placeholder="例如：先回应我说的“两分钟”，不要马上给五条建议。"></textarea>
+      </label>
+      <div class="modal-actions">
+        <button class="btn ghost" id="response-feedback-cancel">取消</button>
+        <button class="btn primary" id="response-feedback-save">换一种回复</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 认知肖像修正 / 反例 -->
+  <div id="portrait-feedback-modal" class="modal-mask hidden">
+    <div class="modal form portrait-feedback-modal">
+      <h2>修正这条观察</h2>
+      <p id="portrait-feedback-claim" class="portrait-feedback-claim"></p>
+      <label>哪里不符合，或有什么反例？
+        <textarea id="portrait-feedback-note" rows="4" maxlength="500" placeholder="例如：我不是一直在回避冲突；上周我已经主动把不同意见说清楚了。"></textarea>
+      </label>
+      <p class="feedback-explain">你的说明会替代原观察成为默认展示，并优先进入后续对话、沉淀和反思。系统原观察仍可展开查看，也可以随时恢复。</p>
+      <div class="modal-actions">
+        <button class="btn ghost hidden" id="portrait-feedback-clear" type="button">恢复系统原观察</button>
+        <button class="btn ghost" id="portrait-feedback-cancel" type="button">暂不修改</button>
+        <button class="btn primary" id="portrait-feedback-save" type="button">保存修正</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <div id="overlay" class="overlay hidden"><div class="spinner"></div><div id="overlay-text" class="overlay-text"></div></div>
+
+  <script src="/static/personal-key-sync.js?v=20260815-personal-key-required"></script>
+  <script src="/static/app.js?v=20260815-personal-key-required"></script>
+</body>
+</html>

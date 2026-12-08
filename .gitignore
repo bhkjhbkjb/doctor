@@ -1,0 +1,38 @@
+# Local configuration and credentials
+.env
+.env.*
+!/webapp/.env.example
+*.pem
+*.key
+*.p12
+
+# Account databases, personal knowledge, and exported data
+/knowledge/*
+!/knowledge/.gitkeep
+!/knowledge/config.example.json
+/webapp/_portrait_data.json
+/webapp/static/wecom-owner-qr.jpg
+/backups/
+/exports/
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+*.zip
+*.tgz
+*.tar.gz
+*.log
+
+# Local tooling
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.coverage
+htmlcov/
+/.claude/
+/.codex*/
+/.tmp/
+.DS_Store
+Thumbs.db

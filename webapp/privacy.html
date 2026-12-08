@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="心域的数据与隐私说明：保存范围、AI 处理、访问边界、导出和删除。">
+  <title>数据与隐私 · 心域</title>
+  <style>
+    :root { --paper:#f6f0e5; --card:#fffaf2; --ink:#2f2a23; --soft:#756b5e; --faint:#9b907f; --line:#ddcfb8; --burgundy:#8a2f3d; --forest:#356557; --serif:"Noto Serif SC","Songti SC","STSong",serif; --sans:"Noto Sans SC",system-ui,-apple-system,sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin:0; color:var(--ink); font-family:var(--sans); background:linear-gradient(135deg,#faf7f1,var(--paper)); }
+    a { color:var(--forest); text-underline-offset:3px; }
+    header, main, footer { width:min(860px,calc(100% - 36px)); margin:0 auto; }
+    header { display:flex; align-items:center; justify-content:space-between; padding:24px 0; border-bottom:1px solid var(--line); }
+    .brand { color:var(--ink); font:700 20px var(--serif); text-decoration:none; }
+    .back { font-size:13px; }
+    .hero { padding:76px 0 52px; }
+    .eyebrow { color:var(--burgundy); font-size:12px; font-weight:600; letter-spacing:.13em; }
+    h1,h2 { font-family:var(--serif); }
+    h1 { margin:12px 0 18px; font-size:clamp(38px,7vw,58px); line-height:1.15; }
+    .lead { max-width:720px; color:var(--soft); font:17px/1.85 var(--serif); }
+    .updated { color:var(--faint); font-size:12px; }
+    .notice { margin:0 0 30px; padding:20px 22px; border-left:4px solid var(--burgundy); background:#f0e3d4; line-height:1.75; }
+    .privacy-list { display:grid; gap:16px; padding-bottom:80px; }
+    article { padding:28px 30px; border:1px solid var(--line); border-radius:12px; background:rgba(255,250,242,.82); }
+    article h2 { margin:0 0 12px; font-size:22px; }
+    article p, article li { color:var(--soft); font-size:14px; line-height:1.85; }
+    article p:last-child { margin-bottom:0; }
+    article ul { margin:8px 0 0; padding-left:20px; }
+    .boundary { color:var(--ink); font-weight:600; }
+    footer { padding:28px 0 42px; border-top:1px solid var(--line); color:var(--faint); font-size:12px; }
+    @media (max-width:540px) { .hero{padding-top:52px} article{padding:22px 20px} }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/login">心域</a>
+    <a class="back" href="/login?mode=register#start">返回并免费注册 →</a>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="eyebrow">DATA & PRIVACY</div>
+      <h1>数据与隐私说明</h1>
+      <p class="lead">这里不用模糊的“我们重视隐私”。下面直接说明心域保存什么、什么时候会把内容交给 AI、运营者的技术边界，以及你怎样带走或删除数据。</p>
+      <p class="updated">最近更新：2026-08-08</p>
+    </section>
+
+    <div class="notice"><strong>最重要的边界：</strong>照片和导入聊天原文默认保存在当前浏览器，卡片、行动、回忆文字和分析结果仍在服务器同步。产品后台不提供读取用户正文的管理入口，但服务端数据并非端到端加密，不能承诺服务器系统管理员在技术上绝对无法接触这些未加密文件。</div>
+
+    <section class="privacy-list">
+      <article>
+        <h2>1. 保存哪些数据</h2>
+        <ul>
+          <li>账号邮箱、加盐后的密码哈希、登录会话、每日使用计数和该账号的每日额度；不会保存明文密码。</li>
+          <li>服务端保存你确认的认知、行动、完成证据、问题、反思、回忆文字和关系分析结果。</li>
+          <li>服务端保存你手动添加的对话事实、目标、边界和分场景规则。“保留这种回法”会保存当时的问题与回复作为正向示例；“换一种”会保存原问题、原回复、所选原因和补充意见作为失败示例。每个账号最多保留最近 100 个反馈示例。</li>
+          <li>对话中添加的 .docx、.txt、.md 或 .markdown 文档只在请求期间解析文字，并随对话发送给模型；服务器不长期保存上传文件或解析正文。当前对话及附件文字会保存在这个浏览器中，清除站点数据或更换浏览器后不会自动恢复。</li>
+          <li>新上传照片和新导入聊天原文默认保存在当前浏览器的 IndexedDB；分析时临时发送，服务器不长期保存原文。</li>
+          <li>使用 AI 功能前需要配置个人 DeepSeek API Key。明文保存在当前浏览器的 IndexedDB；浏览器同时用当前账号密码派生的密钥进行 AES-GCM 加密，服务器保存密文、盐和随机 IV，用于跨设备恢复。服务器账户导出包不包含这份密文信封。使用公共设备时不应保存个人 Key。</li>
+          <li>旧照片和旧聊天原文在你完成本机迁移前仍保留服务器副本，迁移流程会先确认本机写入成功，再删除服务器副本。</li>
+        </ul>
+      </article>
+      <article>
+        <h2>2. 什么时候会发送给 AI</h2>
+        <p>当你发送对话、附加文档、请求沉淀、生成反思、要求“换一种”回复或运行关系分析时，完成该功能所需的相关内容会发送给 DeepSeek。浏览器会在每次 AI 请求中通过 HTTPS 临时发送解锁后的个人 Key，服务器只在该次请求内使用明文，长期保存的是加密信封。文档只提取文字，不支持图片；模型服务如何处理请求数据，还受该服务自身条款约束。</p>
+        <p>每次正式 AI 操作都会计入当前账号的每日额度，并继续受每分钟限流约束。站长可以调整账号额度；使用个人 Key 不会自行增加使用次数。</p>
+        <p>普通对话只取当前场景最多 4 条相关事实、对应场景规则和 1 个你明确保留的相似示例，不会把整份个人画像或全部历史反馈塞进每轮请求。失败示例不会直接作为模仿样本；累计出现相同问题后，系统只提出一条候选规则，仍需你确认才会启用。</p>
+        <p>普通浏览、搜索、查看卡片、管理行动和下载导出不需要把正文发送给模型。</p>
+      </article>
+      <article>
+        <h2>3. 谁能通过产品看到</h2>
+        <p>每个账号使用独立数据目录，并通过登录会话访问。站长的额度管理页可以看到注册邮箱、注册日期、当天已用次数和每日上限，用于调整服务额度；它不提供个人 Key 的明文或密文、对话、卡片、回忆、上传文档或导入聊天正文。</p>
+        <p class="boundary">服务器系统管理员无法从服务器磁盘读取只存在用户浏览器里的照片和聊天原文；服务器仍保存的结构化数据不属于端到端加密。</p>
+      </article>
+      <article>
+        <h2>4. Cookie 与追踪</h2>
+        <p>登录后使用一个 HttpOnly 会话 Cookie 维持登录状态。产品会记录公开页访问、注册、首次对话、首次沉淀和首次完成行动等里程碑，用于查看聚合转化情况。</p>
+        <p>这些事件不包含对话正文、邮箱、搜索词、卡片内容或 IP。当前产品没有广告追踪器，也不把用户正文用于公开内容或广告画像。</p>
+      </article>
+      <article>
+        <h2>5. 如何导出</h2>
+        <p>登录后进入“设置 → 账户与数据”，可以下载两类文件：</p>
+        <ul>
+          <li><strong>账户数据包：</strong>当前账号仍保存在服务端的知识数据，以及尚未迁移的照片和聊天原文。</li>
+          <li><strong>Obsidian Vault：</strong>便于阅读和迁移的 Markdown、Bases 与 Canvas，不等同于完整原始数据。</li>
+        </ul>
+        <p>密码、登录令牌、全局模型配置、个人 API Key 的明文与加密信封，以及只保存在当前浏览器的照片和聊天原文不会进入服务器导出包。清除浏览器站点数据或更换设备前，应先在设置中“导出本机备份”；该 JSON 含未加密原文，但不会包含个人 API Key。新设备正常登录后，浏览器会尝试用登录密码恢复个人 Key。</p>
+      </article>
+      <article>
+        <h2>6. 如何永久删除</h2>
+        <p>登录后进入“AI 对我的了解”，可以编辑、停用、恢复或永久删除个人事实、用户规则和反馈示例；系统初始场景规则可以停用，但不能永久删除。登录后进入“设置 → 账户与数据”，输入当前密码和“永久删除”即可自行删除账号、登录会话、额度记录、个人 Key 加密信封、该账号的服务器数据目录，以及当前浏览器中属于该账号的本机照片、聊天原文和个人 API Key。也可以在设置中单独删除个人 Key。应用没有账号级回收站。</p>
+        <p>若某个部署环境另行启用了服务器或磁盘级备份，备份保留周期应由该部署方单独说明。</p>
+      </article>
+    </section>
+  </main>
+  <footer>心域 · 这份说明应随真实数据流程变化持续更新。</footer>
+</body>
+</html>

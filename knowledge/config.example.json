@@ -1,0 +1,20 @@
+{
+  "deepseek": {
+    "api_key": "",
+    "model": "deepseek-v4-flash",
+    "base_url": "https://api.deepseek.com"
+  },
+  "feishu": {
+    "webhook_url": "",
+    "secret": ""
+  },
+  "owner": {
+    "name": "",
+    "english_level": "",
+    "english_goal": ""
+  },
+  "preferences": {
+    "language": "zh-CN",
+    "reflection_tone": "direct"
+  }
+}

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 382" role="img" aria-labelledby="title description">
+  <title id="title">心域 · 对话、卡片、行动、复盘</title>
+  <desc id="description">暖纸色的笔记页。对话连向卡片和行动，两条线在复盘处汇合。</desc>
+  <rect width="1200" height="382" rx="18" fill="#f4ede1"/>
+  <path d="M53 43H1147M53 339H1147" fill="none" stroke="#bbab92" stroke-width="2"/>
+  <path d="M521 76V307" fill="none" stroke="#d9cbb5" stroke-width="2"/>
+  <g fill="#7c2d3a">
+    <path d="M78 96h28v5H78zM78 108h17v5H78z"/>
+    <text x="76" y="230" font-family="Songti SC, SimSun, Noto Serif CJK SC, serif" font-weight="700" font-size="123" letter-spacing="8">心域</text>
+  </g>
+  <text x="81" y="293" fill="#554738" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="39">个人知识工作台</text>
+  <g fill="none" stroke="#a68e6e" stroke-width="3">
+    <path d="M742 191h20m-7-7 7 7-7 7m7-7v-64h20m-20 64v64h20m146-128h20v64h20m-40 64h20v-64m14-7 7 7-7 7"/>
+  </g>
+  <g stroke-width="2">
+    <rect x="592" y="150" width="150" height="82" rx="10" fill="#fbf7ef" stroke="#bba990"/>
+    <rect x="782" y="86" width="146" height="82" rx="10" fill="#fbf7ef" stroke="#bba990"/>
+    <rect x="782" y="214" width="146" height="82" rx="10" fill="#fbf7ef" stroke="#bba990"/>
+    <rect x="969" y="150" width="150" height="82" rx="10" fill="#2f5d50" stroke="#2f5d50"/>
+  </g>
+  <g fill="#28241f" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="43" font-weight="600" text-anchor="middle">
+    <text x="667" y="206">对话</text>
+    <text x="855" y="142">卡片</text>
+    <text x="855" y="270">行动</text>
+    <text x="1044" y="206" fill="#fbf7ef">复盘</text>
+  </g>
+</svg>

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="心域把一段对话整理成可核对的认知、今天能开始的行动，以及完成后的真实证据。">
+  <title>心域 · 把对话变成下一步</title>
+  <style>
+    :root {
+      --paper: #f6f0e5;
+      --paper-deep: #eadfc9;
+      --card: #fffaf2;
+      --ink: #2f2a23;
+      --soft: #756b5e;
+      --faint: #9b907f;
+      --line: #ddcfb8;
+      --burgundy: #8a2f3d;
+      --burgundy-deep: #6f2330;
+      --forest: #356557;
+      --serif: "Noto Serif SC", "Songti SC", "STSong", serif;
+      --sans: "Noto Sans SC", system-ui, -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--ink); font-family: var(--sans);
+      background:
+        radial-gradient(circle at 10% 8%, rgba(255,255,255,.9), transparent 28rem),
+        linear-gradient(135deg, #f8f4ec 0%, var(--paper) 48%, #ede3d2 100%);
+    }
+    button, input { font: inherit; }
+    a { color: inherit; }
+    .public-nav {
+      position: sticky; top: 0; z-index: 5; display: flex; align-items: center;
+      justify-content: space-between; width: min(1180px, calc(100% - 40px)); margin: 0 auto;
+      padding: 18px 0; background: rgba(246,240,229,.88); backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(122,101,70,.14);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--serif); font-size: 20px; font-weight: 700; }
+    .brand-mark { width: 25px; height: 25px; color: var(--burgundy); }
+    .public-links { display: flex; align-items: center; gap: 24px; color: var(--soft); font-size: 13px; }
+    .public-links a { text-decoration: none; }
+    .public-links a:hover { color: var(--burgundy); }
+    .nav-cta, .hero-primary {
+      border: 1px solid var(--burgundy); border-radius: 7px; background: var(--burgundy);
+      color: white; cursor: pointer; text-decoration: none;
+    }
+    .nav-cta { padding: 8px 14px; }
+    main { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+    .hero {
+      display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(330px, .7fr);
+      gap: 72px; align-items: center; min-height: 690px; padding: 74px 0 86px;
+    }
+    .eyebrow { color: var(--burgundy); font-size: 12px; font-weight: 600; letter-spacing: .14em; }
+    h1, h2, h3 { font-family: var(--serif); }
+    .hero h1 { max-width: 720px; margin: 14px 0 20px; font-size: clamp(40px, 5vw, 68px); line-height: 1.12; letter-spacing: -.04em; }
+    .hero-lead { max-width: 650px; color: var(--soft); font: 18px/1.85 var(--serif); }
+    .hero-actions { display: flex; align-items: center; gap: 18px; margin-top: 30px; }
+    .hero-primary { padding: 13px 22px; font-weight: 500; }
+    .hero-primary:hover, .nav-cta:hover { background: var(--burgundy-deep); }
+    .hero-link { color: var(--forest); font-size: 14px; text-underline-offset: 4px; }
+    .proof-pills { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 30px; }
+    .proof-pills span { padding: 7px 10px; border: 1px solid var(--line); border-radius: 20px; color: var(--soft); background: rgba(255,255,255,.45); font-size: 12px; }
+    .auth-card {
+      padding: 30px; border: 1px solid var(--line); border-radius: 16px; background: rgba(255,250,242,.94);
+      box-shadow: 0 24px 70px rgba(73,56,30,.14);
+    }
+    .auth-card h2 { margin: 0 0 5px; font-size: 24px; }
+    .auth-sub { margin: 0 0 20px; color: var(--soft); font-size: 13px; line-height: 1.6; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 20px; padding: 4px; border-radius: 10px; background: #eee5d6; }
+    .tabs button { flex: 1; padding: 9px 0; border: 0; border-radius: 7px; cursor: pointer; background: transparent; color: var(--soft); }
+    .tabs button.active { background: var(--card); color: var(--ink); box-shadow: 0 2px 8px rgba(70,55,34,.09); }
+    label { display: block; margin-bottom: 6px; color: var(--soft); font-size: 13px; }
+    input {
+      width: 100%; margin-bottom: 16px; padding: 12px; border: 1px solid var(--line);
+      border-radius: 8px; background: #fffdf8; color: var(--ink); outline: none;
+    }
+    input:focus { border-color: var(--burgundy); box-shadow: 0 0 0 3px rgba(138,47,61,.08); }
+    .submit { width: 100%; padding: 12px 0; border: 0; border-radius: 8px; cursor: pointer; background: var(--ink); color: #fff; }
+    .submit:hover { background: #181512; }
+    .submit:disabled { opacity: .5; cursor: default; }
+    .msg { min-height: 18px; margin-top: 11px; text-align: center; font-size: 13px; }
+    .msg.err { color: #ad302d; }
+    .msg.ok { color: var(--forest); }
+    .auth-privacy { margin: 10px 0 0; color: var(--faint); font-size: 11.5px; line-height: 1.65; }
+    .auth-privacy a { color: var(--forest); }
+    .section { padding: 90px 0; border-top: 1px solid var(--line); }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 34px; }
+    .section-head h2 { max-width: 690px; margin: 8px 0 0; font-size: clamp(30px, 4vw, 46px); line-height: 1.25; }
+    .section-head p { max-width: 430px; margin: 0; color: var(--soft); line-height: 1.75; }
+    .sample-window { overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--card); box-shadow: 0 18px 50px rgba(64,49,29,.09); }
+    .sample-bar { display: flex; align-items: center; gap: 7px; padding: 13px 16px; border-bottom: 1px solid var(--line); color: var(--faint); font-size: 11px; letter-spacing: .08em; }
+    .sample-bar i { width: 7px; height: 7px; border-radius: 50%; background: #c5b9a5; }
+    .sample-grid { display: grid; grid-template-columns: .8fr 1.2fr; min-height: 410px; }
+    .sample-input { padding: 38px; background: #efe5d4; border-right: 1px solid var(--line); }
+    .sample-label { color: var(--burgundy); font-size: 11px; font-weight: 600; letter-spacing: .12em; }
+    .sample-quote { margin: 24px 0 0; font: 21px/1.75 var(--serif); }
+    .sample-results { display: grid; gap: 14px; padding: 30px; }
+    .result-card { padding: 18px 20px; border: 1px solid var(--line); border-left: 3px solid var(--forest); border-radius: 8px; background: #fffdf8; }
+    .result-card.action { border-left-color: var(--burgundy); }
+    .result-card.evidence { border-left-color: #9a733b; }
+    .result-card span { display: block; margin-bottom: 7px; color: var(--faint); font-size: 11px; }
+    .result-card strong { display: block; font: 600 17px/1.55 var(--serif); }
+    .result-card p { margin: 6px 0 0; color: var(--soft); font-size: 13px; line-height: 1.65; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .step { min-height: 230px; padding: 28px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255,250,242,.64); }
+    .step-num { color: var(--burgundy); font: italic 26px var(--serif); }
+    .step h3 { margin: 30px 0 10px; font-size: 21px; }
+    .step p { margin: 0; color: var(--soft); font-size: 14px; line-height: 1.75; }
+    .privacy-band { display: grid; grid-template-columns: .9fr 1.1fr; gap: 70px; padding: 52px; border-radius: 16px; background: #2f2a23; color: #f8f1e6; }
+    .privacy-band h2 { margin: 10px 0 14px; font-size: 36px; }
+    .privacy-band p { color: #d7cbbc; line-height: 1.8; }
+    .privacy-points { display: grid; gap: 14px; align-content: center; }
+    .privacy-point { padding: 15px 18px; border: 1px solid rgba(255,255,255,.14); border-radius: 9px; color: #e9dfd0; font-size: 14px; line-height: 1.6; }
+    .privacy-point strong { color: white; }
+    .privacy-more { display: inline-block; margin-top: 12px; color: #fff; text-underline-offset: 4px; }
+    footer { width: min(1180px, calc(100% - 40px)); margin: 0 auto; padding: 30px 0 45px; color: var(--faint); font-size: 12px; border-top: 1px solid var(--line); }
+    footer a { margin-left: 18px; color: var(--soft); }
+    @media (max-width: 860px) {
+      .public-links a:not(.nav-cta) { display: none; }
+      .hero { grid-template-columns: 1fr; gap: 44px; min-height: 0; padding: 60px 0 72px; }
+      .hero h1 { font-size: clamp(40px, 11vw, 58px); }
+      .section { padding: 68px 0; }
+      .section-head { display: block; }
+      .section-head p { margin-top: 14px; }
+      .sample-grid, .privacy-band { grid-template-columns: 1fr; }
+      .sample-input { border-right: 0; border-bottom: 1px solid var(--line); }
+      .steps { grid-template-columns: 1fr; }
+      .privacy-band { gap: 28px; padding: 34px 28px; }
+    }
+    @media (max-width: 480px) {
+      .public-nav, main, footer { width: min(100% - 28px, 1180px); }
+      .hero { padding-top: 42px; }
+      .hero-lead { font-size: 16px; }
+      .hero-actions { align-items: stretch; flex-direction: column; }
+      .hero-primary { text-align: center; }
+      .auth-card { padding: 24px 20px; }
+      .sample-input, .sample-results { padding: 24px 20px; }
+      .sample-quote { font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="public-nav">
+    <a class="brand" href="#top">
+      <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 21V10"/><path d="M12 21c-5 0-8.5-3-8.5-3 1-3.4 4.2-4 4.2-4"/>
+        <path d="M12 21c5 0 8.5-3 8.5-3-1-3.4-4.2-4-4.2-4"/>
+        <path d="M12 14c0-4-2.4-7-2.4-7M12 14c0-4 2.4-7 2.4-7"/>
+      </svg>
+      心域
+    </a>
+    <nav class="public-links" aria-label="公开页面导航">
+      <a href="#sample">结果样例</a>
+      <a href="#how">如何工作</a>
+      <a href="/privacy">数据与隐私</a>
+      <button class="nav-cta" type="button" data-start-register>免费开始</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div>
+        <div class="eyebrow">对话不是终点，行动才是</div>
+        <h1>把说不清的困惑，变成今天能开始的一步。</h1>
+        <p class="hero-lead">心域陪你聊清问题，由你确认哪些内容值得保存，再把认知变成行动、把完成结果变成可以回看的证据。</p>
+        <div class="hero-actions">
+          <button class="hero-primary" type="button" data-start-register>免费注册，无需邀请码</button>
+          <a class="hero-link" href="#sample">先看看最后会得到什么 ↓</a>
+        </div>
+        <div class="proof-pills" aria-label="产品原则">
+          <span>保存前先预览</span>
+          <span>判断可回到来源</span>
+          <span>数据可以带走</span>
+        </div>
+      </div>
+
+      <section class="auth-card" id="start" aria-labelledby="auth-title">
+        <h2 id="auth-title">进入你的心域</h2>
+        <p class="auth-sub">免费注册，不需要邀请码或激活码。</p>
+        <div class="tabs">
+          <button id="tab-login" class="active" type="button">登录</button>
+          <button id="tab-register" type="button">注册</button>
+        </div>
+        <form id="form">
+          <label for="email">邮箱</label>
+          <input id="email" type="email" autocomplete="username" placeholder="you@example.com">
+          <label for="password">密码<span id="pw-hint"></span></label>
+          <input id="password" type="password" autocomplete="current-password" placeholder="至少 6 位">
+          <button class="submit" id="submit" type="submit">登录</button>
+        </form>
+        <div class="msg" id="msg" aria-live="polite"></div>
+        <p class="auth-privacy">注册前请阅读<a href="/privacy">数据与隐私说明</a>。使用 AI 功能时，相关内容会发送给已配置的模型服务完成处理。</p>
+      </section>
+    </section>
+
+    <section class="section" id="sample">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">一段对话之后</div>
+          <h2>留下的不是聊天记录，而是下一次能继续用的结果。</h2>
+        </div>
+        <p>以下为产品结果示例。真实使用中，AI 先生成预览，只有你确认后才会写入知识库。</p>
+      </div>
+      <div class="sample-window" id="product-sample">
+        <div class="sample-bar"><i></i><i></i><i></i>产品结果示例 · 非真实用户数据</div>
+        <div class="sample-grid">
+          <div class="sample-input">
+            <div class="sample-label">你在对话里说</div>
+            <p class="sample-quote">“想做的方向很多，每个都舍不得放，但每天真正推进的事情很少。”</p>
+          </div>
+          <div class="sample-results">
+            <article class="result-card">
+              <span>可核对的观察 · 初次出现</span>
+              <strong>你可能不是缺少方向，而是还没有明确这一周只验证哪一个方向。</strong>
+              <p>关联来源：本次对话。它只是待验证的线索，不自动等于事实。</p>
+            </article>
+            <article class="result-card action">
+              <span>今天能开始的下一步</span>
+              <strong>用 15 分钟写下三个方向的“本周最小验证”，只保留一个。</strong>
+            </article>
+            <article class="result-card evidence">
+              <span>完成后留下证据</span>
+              <strong>已比较三个方向，选择先访谈 3 位目标用户。</strong>
+              <p>以后回顾时，系统根据实际行动和证据判断变化，不用虚构的成长分数。</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">核心闭环</div>
+          <h2>先聊清楚，再推进；做完之后，用事实校正判断。</h2>
+        </div>
+      </div>
+      <div class="steps">
+        <article class="step"><div class="step-num">01</div><h3>说出真实困惑</h3><p>不需要先整理成文章。像聊天一样，把此刻真正占据注意力的事情说出来。</p></article>
+        <article class="step"><div class="step-num">02</div><h3>确认值得留下的内容</h3><p>AI 整理认知、问题和下一步；保存前由你预览，不让模型擅自替你定论。</p></article>
+        <article class="step"><div class="step-num">03</div><h3>行动并留下证据</h3><p>完成不是打勾。写下实际做了什么、结果如何，让后续回顾建立在事实之上。</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="privacy">
+      <div class="privacy-band">
+        <div>
+          <div class="eyebrow">数据边界先说清楚</div>
+          <h2>不是一句“重视隐私”就够了。</h2>
+          <p>注册前就应该知道内容存在哪里、何时会发给模型、谁能看到，以及怎样导出或永久删除。</p>
+          <a class="privacy-more" href="/privacy">阅读完整数据与隐私说明 →</a>
+        </div>
+        <div class="privacy-points">
+          <div class="privacy-point"><strong>不提供站长内容后台。</strong> 产品后台不提供读取用户正文的入口，包括对话、卡片和回忆。</div>
+          <div class="privacy-point"><strong>AI 处理会发生外发。</strong> 只有调用 AI 功能时，相关内容才会发送给配置的模型服务。</div>
+          <div class="privacy-point"><strong>大文件默认留在用户设备。</strong> 照片和导入聊天原文使用浏览器本机存储；卡片与行动保持账号同步，也可导出或永久删除。</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>心域 · 对话、行动与回顾 <a href="/privacy">数据与隐私</a></footer>
+
+  <script src="/static/personal-key-sync.js?v=20260808-key-sync"></script>
+  <script>
+    let mode = "login";
+    const $ = (s) => document.querySelector(s);
+    const msg = $("#msg");
+
+    function setMode(nextMode) {
+      mode = nextMode;
+      $("#tab-login").classList.toggle("active", mode === "login");
+      $("#tab-register").classList.toggle("active", mode === "register");
+      $("#submit").textContent = mode === "login" ? "登录" : "注册并登录";
+      $("#pw-hint").textContent = mode === "register" ? "（至少 6 位）" : "";
+      $("#password").setAttribute("autocomplete", mode === "login" ? "current-password" : "new-password");
+      msg.textContent = "";
+      msg.className = "msg";
+    }
+
+    $("#tab-login").onclick = () => setMode("login");
+    $("#tab-register").onclick = () => setMode("register");
+    document.querySelectorAll("[data-start-register]").forEach((button) => {
+      button.onclick = () => {
+        setMode("register");
+        $("#start").scrollIntoView({ behavior: "smooth", block: "center" });
+        window.setTimeout(() => $("#email").focus(), 350);
+      };
+    });
+
+    if (new URLSearchParams(location.search).get("mode") === "register") {
+      setMode("register");
+    }
+
+    async function restoreSyncedPersonalKey(password) {
+      const [accountResponse, syncResponse] = await Promise.all([
+        fetch("/api/me", { cache: "no-store" }),
+        fetch("/api/personal-key/sync", { cache: "no-store" }),
+      ]);
+      if (!accountResponse.ok || !syncResponse.ok) return;
+      const account = await accountResponse.json();
+      const sync = await syncResponse.json();
+      if (!sync.configured || !sync.envelope) return;
+      const apiKey = await window.XinyuKeySync.decrypt(sync.envelope, password, account.id);
+      await window.XinyuKeySync.saveLocal(apiKey, account.id);
+      sessionStorage.setItem("xinyu-personal-key-sync-notice", "restored");
+    }
+
+    $("#form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const email = $("#email").value.trim();
+      const password = $("#password").value;
+      if (!email || !password) {
+        show("请填写邮箱和密码。", "err");
+        return;
+      }
+      $("#submit").disabled = true;
+      try {
+        const response = await fetch(mode === "login" ? "/api/login" : "/api/register", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password }),
+        });
+        const data = await response.json();
+        if (!response.ok || data.error) {
+          show(data.error || "出错了，请重试。", "err");
+          $("#submit").disabled = false;
+          return;
+        }
+        show("登录成功，正在恢复账号设置…", "ok");
+        try {
+          await restoreSyncedPersonalKey(password);
+        } catch (error) {
+          sessionStorage.setItem("xinyu-personal-key-sync-notice", "unlock-failed");
+        }
+        location.href = "/";
+      } catch (error) {
+        show("连接失败：" + error, "err");
+        $("#submit").disabled = false;
+      }
+    });
+
+    function show(text, cls) {
+      msg.textContent = text;
+      msg.className = "msg " + cls;
+    }
+  </script>
+</body>
+</html>
